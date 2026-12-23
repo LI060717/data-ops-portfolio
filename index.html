@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据运营作品集 · 李文皓</title>
+<style>
+  :root{
+    --ink:#1f2933; --muted:#64748b; --line:#e2e8f0;
+    --accent:#185fa5; --accent-soft:#e6f1fb;
+    --warn-soft:#faeeda; --warn-ink:#854f0b;
+    --bg:#f8fafc; --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:32px 20px 64px;}
+  header{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:28px 30px; margin-bottom:20px;
+  }
+  h1{font-size:24px; font-weight:600; margin:0 0 6px;}
+  .tagline{color:var(--accent); font-size:15px; font-weight:500; margin:0 0 14px;}
+  .meta{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13px; color:var(--muted);}
+  .meta b{color:var(--ink); font-weight:500;}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:26px 30px; margin-bottom:20px;
+  }
+  h2{font-size:18px; font-weight:600; margin:0 0 4px;}
+  .sub{color:var(--muted); font-size:13px; margin:0 0 20px;}
+  .qa{margin:0 0 18px;}
+  .qa .k{display:inline-block; font-size:12px; font-weight:600; color:var(--accent);
+    background:var(--accent-soft); border-radius:5px; padding:1px 8px; margin-right:8px; vertical-align:1px;}
+  .qa .v{font-size:14px;}
+  .shot{
+    border:1px dashed var(--line); border-radius:10px; overflow:hidden;
+    background:#fbfdff; margin:8px 0 18px;
+  }
+  .shot img{display:block; width:100%; height:auto;}
+  .shot .ph{
+    display:none; align-items:center; justify-content:center; text-align:center;
+    min-height:168px; padding:20px; color:var(--muted); font-size:13px;
+  }
+  table{border-collapse:collapse; width:100%; font-size:13px; margin:6px 0 20px;}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left;}
+  th{background:#f1f5f9; font-weight:600;}
+  h3{font-size:14px; font-weight:600; margin:20px 0 8px;}
+  ul{margin:0; padding-left:20px; font-size:14px;}
+  li{margin-bottom:7px;}
+  .note{
+    background:var(--warn-soft); color:var(--warn-ink); border-radius:8px;
+    padding:12px 14px; font-size:12px; margin-top:18px;
+  }
+  .skills{font-size:14px;}
+  .skills div{margin-bottom:8px;}
+  .skills span{color:var(--muted);}
+  .edit{
+    background:#f1f5f9; border-radius:10px; padding:18px 20px;
+    font-size:13px; color:var(--muted);
+  }
+  .edit b{color:var(--ink);}
+  code{background:#eef2f7; border-radius:4px; padding:1px 5px; font-size:12px;}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>李文皓</h1>
+  <p class="tagline">数据科学与大数据技术专业 · 数据运营方向 · SQL / Power BI / Python</p>
+  <div class="meta">
+    <span>电话 <b>15147495895</b></span>
+    <span>邮箱 <b>LWH_810@outlook.com</b></span>
+    <span>可实习 <b>每周 4 天 × 4 个月</b></span>
+    <span>意向城市 <b>乌兰察布 / 呼和浩特</b></span>
+  </div>
+</header>
+
+<section>
+  <h2>项目一：618 大促活动复盘看板</h2>
+  <p class="sub">数据运营实践 · 2026.06 · 个人项目</p>
+
+  <div class="qa">
+    <span class="k">背景</span><span class="v">某电商 618 大促期间（2026/6/1–6/18）GMV 在 6/15 后明显回落，需定位拖累渠道与异常品类，为下一轮活动投放与品控提供依据。</span>
+  </div>
+  <div class="qa">
+    <span class="k">动作</span><span class="v">用 Power Query 清洗 4 张表（10,286 条订单、72 条分渠道日访问记录），修正文本型数值列与日期列；建星型模型（orders / visits 两张事实表 + channels / products / 日期表三张维度表，5 条多对一关系），编写 8 个 DAX 度量值，输出可按渠道与日期切片联动的复盘看板。</span>
+  </div>
+  <div class="qa">
+    <span class="k">结果</span><span class="v">定位 3 条可行动洞察：抖音支付转化率仅 1.31%（全渠道 2.47%）、美妆退款率 10.99%（全品类 5.71%）、6/15 后日均 GMV 降至此前的 52.5%；输出 3 条优化建议。</span>
+  </div>
+  <div class="qa">
+    <span class="k">口径</span><span class="v">GMV = SUM(pay_amt) 且 refund_flag = 0（不含退款，合计 2,463,049.16）；支付订单数 = 9,699 单；支付转化率 = 支付订单数 ÷ 访问 UV（392,017）= 2.47%，仅按渠道/日期维度有效。</span>
+  </div>
+
+  <h3>数据字典</h3>
+  <table>
+    <tr><th>表</th><th>关键字段</th><th>说明 / 口径</th></tr>
+    <tr><td>orders（事实表）</td><td>order_id, user_id, sku_id, channel_id, pay_amt, pay_time, refund_flag</td><td>一单一行；pay_amt 实付金额，refund_flag=1 为退款单</td></tr>
+    <tr><td>visits（事实表）</td><td>dt, channel_id, uv</td><td>分渠道日访问 UV，作为转化率分母</td></tr>
+    <tr><td>channels（维度表）</td><td>channel_id, channel_name</td><td>抖音 / 天猫 / 京东 / 私域</td></tr>
+    <tr><td>products（维度表）</td><td>sku_id, category</td><td>80 个 SKU、4 个品类，用于品类下钻</td></tr>
+    <tr><td>日期表（维度表）</td><td>Date, 年, 月, 年月</td><td>CALENDAR(2026/6/1, 2026/6/18)，标记为日期表</td></tr>
+  </table>
+
+  <h3>看板截图</h3>
+  <div class="shot">
+    <img src="dashboard.png" alt="618 大促复盘看板截图" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+  </div>
+
+  <h3>关键发现</h3>
+  <ul>
+    <li><b>时间趋势</b>：6/15 起流量与转化同步回落，日均 GMV 由 152,997 元降至 80,272 元，仅为此前的 52.5%，与投放预算收缩时间重合。</li>
+    <li><b>渠道转化</b>：抖音 UV 占比最高但支付转化率仅 1.31%，明显低于天猫 3.20%、京东 2.70%、私域 4.41%（全渠道 2.47%），是转化短板。</li>
+    <li><b>品类退款</b>：美妆贡献 36.1% 的 GMV，但退款率达 10.99%，远高于服饰 3.82%、家居 2.92%、食品 3.37%（全品类 5.71%），拉低净成交。</li>
+  </ul>
+
+  <h3>行动建议</h3>
+  <ul>
+    <li>把 6/15 收缩的投放预算优先回补至转化率更高的天猫与私域渠道，并按日监控 GMV 与 UV 恢复情况。</li>
+    <li>对抖音渠道落地页与商品详情页做 A/B 测试，以支付转化为核心指标、客单价为护栏指标，两周内验证。</li>
+    <li>对美妆品类做退款原因归因（尺码/色差/物流破损），优先复查高退款 SKU 的品控与详情页描述。</li>
+  </ul>
+
+  <h3>指标口径的局限</h3>
+  <p class="sub" style="margin:0;">支付转化率的分子来自 orders、分母来自 visits，而 visits 表只有日期和渠道、没有品类字段。因此该指标只在「渠道」和「日期」维度上有效；一旦按品类切片，分子被过滤而分母不变，转化率会失真。这是数据模型本身的边界，不是计算错误。</p>
+
+  <div class="note">数据说明：本项目使用 <b>合成数据</b>（依据公开电商数据结构生成），仅用于展示分析流程与方法，不代表任何真实公司经营情况。</div>
+</section>
+
+<section>
+  <h2>技能</h2>
+  <div class="skills">
+    <div><span>熟练　</span>SQL（多表 JOIN、窗口函数、口径校验）、Excel（透视表、VLOOKUP）、Power BI（Power Query、DAX、切片器、下钻）</div>
+    <div><span>掌握　</span>Python（pandas 数据清洗、matplotlib 可视化）、统计学（假设检验、相关分析）</div>
+    <div><span>了解　</span>Hive / Spark、Tableau、A/B 测试基础</div>
+  </div>
+</section>
+
+
+
+<footer>数据运营作品集 · 用数据把问题讲清楚，把结论变成动作</footer>
+</div>
+</body>
+</html>
